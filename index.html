@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152d2b">
+  <title>Ruta Motor | Cotizaciones</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="inventory.js" defer></script>
+  <script src="form-utils.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Ruta Motor, inicio"><span class="brand-mark">RM</span><span>RUTA <b>MOTOR</b><small>REPUESTOS · COTIZACIONES</small></span></a>
+    <span class="local-pill"><i></i> Aplicación local</span>
+  </header>
+  <main id="inicio" class="layout">
+    <section class="intro">
+      <div><p class="eyebrow">PANEL DE OPERACIONES</p><h1>Repuestos, en orden.</h1><p class="subhead">Controla existencias y prepara cotizaciones en un solo lugar.</p></div>
+      <div class="today"><span>ESPACIO DE PRÁCTICA</span><strong>Datos ficticios</strong></div>
+    </section>
+    <section class="stats" aria-label="Resumen">
+      <article class="stat-card"><span>REFERENCIAS</span><strong id="stat-products">0</strong><small>Repuestos en catálogo</small></article>
+      <article class="stat-card"><span>UNIDADES</span><strong id="stat-units">0</strong><small>Disponibles ahora</small></article>
+      <article class="stat-card"><span>SOLICITUDES</span><strong id="stat-requests">0</strong><small>Registradas en este equipo</small></article>
+      <article class="stat-card"><span>PENDIENTES</span><strong id="stat-pending">0</strong><small>Esperando revisión</small></article>
+    </section>
+    <section class="content-grid">
+      <div class="panel inventory-panel">
+        <div class="panel-heading"><div><p class="eyebrow">CATÁLOGO</p><h2>Inventario</h2></div><span id="inventory-count" class="count-tag">0 repuestos</span></div>
+        <div class="table-wrap"><table><thead><tr><th>REPUESTO</th><th>PRECIO</th><th>DISPONIBLE</th></tr></thead><tbody id="inventory-body"></tbody></table></div>
+        <p class="panel-note"><span class="note-dot"></span> Las unidades se reservan al registrar una solicitud pendiente.</p>
+      </div>
+      <aside class="panel request-panel">
+        <div class="panel-heading"><div><p class="eyebrow">NUEVA OPERACIÓN</p><h2>Solicitar cotización</h2></div><span class="plus-mark">+</span></div>
+        <form id="request-form">
+          <label for="customer">Nombre del cliente</label><input id="customer" name="customer" maxlength="80" placeholder="Ej. Camila Torres" required>
+          <div class="form-row"><div><label for="phone">Teléfono ficticio</label><input id="phone" name="phone" type="tel" inputmode="tel" pattern="[0-9+() -]+" title="Usa solo dígitos, espacios, paréntesis, guiones y el signo +. Debe tener 10 dígitos o el indicativo +57." maxlength="24" placeholder="300 000 0000" required></div><div><label for="quantity">Cantidad</label><input id="quantity" name="quantity" type="number" min="1" step="1" value="1" required></div></div>
+          <label for="product">Repuesto</label><select id="product" name="product" required></select>
+          <div id="availability" class="availability" aria-live="polite">Elige un repuesto para consultar existencias.</div>
+          <button class="primary-button" type="submit">Crear solicitud <span aria-hidden="true">→</span></button>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </aside>
+    </section>
+    <section class="panel requests-panel">
+      <div class="panel-heading"><div><p class="eyebrow">SEGUIMIENTO</p><h2>Solicitudes</h2></div><span class="count-tag" id="request-count">0 registros</span></div>
+      <div class="table-wrap"><table><thead><tr><th>CLIENTE / CONTACTO</th><th>REPUESTO</th><th>CANT.</th><th>TOTAL</th><th>FECHA</th><th>ESTADO</th><th>ACCIÓN</th></tr></thead><tbody id="requests-body"></tbody></table></div>
+      <div id="empty-requests" class="empty-state"><span>◎</span><strong>Aún no hay solicitudes</strong><small>Las nuevas cotizaciones aparecerán aquí.</small></div>
+    </section>
+    <details class="panel log-panel"><summary><span><span class="eyebrow">TRAZABILIDAD</span><strong>Registro de actividad</strong></span><span class="count-tag" id="log-count">0 eventos</span></summary><div id="log-list" class="log-list"></div><p id="empty-log" class="empty-log">Las acciones importantes del sistema aparecerán aquí.</p></details>
+    <footer><span>RUTA MOTOR <b>·</b> ENTORNO DE PRÁCTICA</span><span>Los datos se guardan solo en este navegador.</span><button id="reset-button" class="text-button" type="button">Restablecer datos de ejemplo</button></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
