@@ -23,3 +23,5 @@ Las pruebas cubren reserva de stock, cero existencias, cantidad excesiva, entrad
 ## Datos y privacidad
 
 Esta demo no tiene servidor. `localStorage` conserva información únicamente en el navegador utilizado. El formulario es para datos ficticios; no introduzcas información personal real. Las fuentes tipográficas se sirven localmente mediante las fuentes de reserva del sistema.
+
+Práctica de ramas: primer cambio en una rama independiente.
